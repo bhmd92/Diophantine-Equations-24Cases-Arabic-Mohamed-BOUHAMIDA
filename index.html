@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المعادلة الديوفانتية x² + (x+p)² = y² — ثمانية أقسام</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1c1d22;--mut:#6a6c75;--bd:#e4e2da;--fm:#f1f4f3;
+--a:#0f766e;--a2:#d1fae5;--b:#9a5b13;--b2:#fdebd0;--hero1:#0f3d3a;--hero2:#1d2b64;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121417;--card:#1b1e23;--tx:#ecebe6;--mut:#9a9ca5;--bd:#2f333a;--fm:#14181b;--a:#5eead4;--a2:#12332f;--b:#f3b66b;--b2:#3a2a14;--hero1:#0b2a28;--hero2:#141c3f}}
+:root[data-theme="dark"]{--bg:#121417;--card:#1b1e23;--tx:#ecebe6;--mut:#9a9ca5;--bd:#2f333a;--fm:#14181b;--a:#5eead4;--a2:#12332f;--b:#f3b66b;--b2:#3a2a14;--hero1:#0b2a28;--hero2:#141c3f}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 Cairo,"Segoe UI",Tahoma,system-ui,sans-serif}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:44px 20px 36px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.4}
+.hero .eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font:italic 1.5rem/1.4 "STIX Two Text","Cambria Math",Georgia,serif;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:6px 20px;margin:10px 0}
+.hero p{margin:6px auto;max-width:640px;opacity:.9}
+.by{display:inline-block;margin-top:14px;padding:6px 20px 0;border-top:1px solid rgba(255,255,255,.35);font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 12px;padding-top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;gap:8px;overflow-x:auto;justify-content:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav a{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:700;color:var(--tx);border:1px solid var(--bd);background:var(--card)}
+nav a.A{color:var(--a)}nav a.B{color:var(--b)}
+nav a:hover{background:var(--a2)}
+main{max-width:880px;margin:0 auto;padding:22px 14px 60px}
+.fam{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+@media(max-width:600px){.fam{grid-template-columns:1fr}}
+.fam div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px}
+.fam b{display:block;margin-bottom:2px}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:18px;margin:0 0 26px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.05)}
+.sh{display:flex;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid var(--bd)}
+.A .sh{background:linear-gradient(270deg,var(--a2),transparent)}
+.B .sh{background:linear-gradient(270deg,var(--b2),transparent)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;font-weight:700;color:#fff}
+.A .num{background:var(--a)}.B .num{background:var(--b)}
+.dk .num{color:#111}
+.sh h2{margin:0;font-size:1.15rem;line-height:1.4}
+.meta{font-size:.85rem;color:var(--mut)}
+.f{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:"STIX Two Text","Cambria Math",Cambria,Georgia,serif;font-size:1.05rem;overflow-x:auto;white-space:nowrap}
+.body{padding:6px 18px 16px}
+h3{font-size:.95rem;margin:16px 0 6px;color:var(--mut);font-weight:600}
+.A h3::before,.B h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:8px}
+.A h3::before{background:var(--a)}.B h3::before{background:var(--b)}
+.box{background:var(--fm);border:1px solid var(--bd);border-radius:10px;padding:8px 14px}
+.box .f{padding:3px 0}
+.tag{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:"STIX Two Text","Cambria Math",serif;background:var(--fm);border:1px solid var(--bd);border-radius:8px;padding:0 8px}
+.sec{display:none}.sec.on{display:block}
+nav a.cur{background:var(--a2);border-color:currentColor}
+.pn{display:flex;justify-content:space-between;gap:10px;padding:4px 18px 18px}
+.pn a{color:var(--tx);text-decoration:none;font-weight:600;border:1px solid var(--bd);border-radius:10px;padding:6px 14px;background:var(--fm)}
+.pn a:hover{background:var(--a2)}
+body.eq-s .sw a.cur{background:#1f8a4c;border-color:#8ff0b5}
+body.eq-t .sw a.cur{background:#c23030;border-color:#ffb3b3}
+body.eq-u .sw a.cur{background:#7a45c2;border-color:#d8c0ff}
+body.eq-v .sw a.cur{background:#d97b16;border-color:#ffd9a8}
+body.eq-w .sw a.cur{background:#0a8f9b;border-color:#a8f0f7}
+body.eq-x .sw a.cur{background:#c2417f;border-color:#ffc2dd}
+.sw{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.sw a{direction:ltr;unicode-bidi:isolate;font:italic 1.15rem/1.5 "STIX Two Text","Cambria Math",Georgia,serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:6px 18px}
+.sw a.cur{background:rgba(255,255,255,.28);border-color:#fff}
+.ok{color:var(--a)}
+.B .ok{color:var(--b)}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header class="hero">
+<h1>المعادلة الديوفانتية</h1>
+<div class="sw"><a id="sw1" href="#s1">x² + (x+p)² = y²</a><a id="sw2" href="#t1">x² + (x+p²)² = y²</a><a id="sw3" href="#u1">x² + (x+p³)² = y²</a><a id="sw4" href="#v1">x² + (x+7p)² = y²</a><a id="sw5" href="#w1">x² + (x+17p)² = y²</a><a id="sw6" href="#x1">x² + (x+23p)² = y²</a></div>
+<p>حالات خاصة من p أولي، مع الحلول الأولى والعلاقات التراجعية. اختر المعادلة ثم القسم.</p>
+<div class="by">الباحث محمد بوحميدة (الجزائر)</div>
+</header>
+<nav id="nav"></nav>
+<main>
+<div class="fam" id="fam">
+<div><b style="color:var(--a)">العائلة الأولى (الأقسام 1–4)</b><span class="tag">p = 2m² − k²</span> مع k = 1، 3، 5، 7</div>
+<div><b style="color:var(--b)">العائلة الثانية (الأقسام 5–8)</b><span class="tag">p = m² − 2k²</span> مع k = 1، 2، 3، 5</div>
+</div>
+<div id="out"></div>
+</main>
+
+<script>
+var R="(X(n) ; Y(n)) = (3·X(n−3) + 2·Y(n−3) + p ; 4·X(n−3) + 3·Y(n−3) + 2p)";
+var S=[
+{p:"2m² − 1",m:2,ref:"OEIS A066436",f:"A",
+ s:["(0 ; p)","(2m+1 ; 2m²+2m+1)","(6m²−10m+4 ; 10m²−14m+5)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−3) + 2·Y(n−3) + 2m²−1 ; 4·X(n−3) + 3·Y(n−3) + 4m²−2)",
+ x:[["قيم x",["a(n) = 6·a(n−3) − a(n−6) + 4m²−2 , n ≥ 7","a(1)=0, a(2)=2m+1, a(3)=6m²−10m+4,","a(4)=6m²−3, a(5)=6m²+10m+4, a(6)=40m²−58m+21"]],
+    ["قيم y",["b(n) = 6·b(n−3) − b(n−6) , n ≥ 7","b(1)=2m²−1, b(2)=2m²+2m+1, b(3)=10m²−14m+5,","b(4)=10m²−5, b(5)=10m²+14m+5, b(6)=58m²−82m+29"]]],
+ c:["m = 2 , p = 7 :","(0,7) (5,13) (8,17) (21,35) (48,73) (65,97)","5² + 12² = 13² ، 21² + 28² = 35²"]},
+{p:"2m² − 9",m:7,ref:"OEIS A155702",f:"A",
+ s:["(0 ; p)","(6m+9 ; 2m²+6m+9)","(6m²−30m+36 ; 10m²−42m+45)"],
+ c:["m = 7 , p = 89 :","51² + 140² = 149²","120² + 209² = 241²"]},
+{p:"2m² − 25",m:9,f:"A",
+ s:["(0 ; p)","(10m+25 ; 2m²+10m+25)","(6m²−50m+100 ; 10m²−70m+125)"],
+ c:["m = 9 , p = 137 :","115² + 252² = 277²","136² + 273² = 305²"]},
+{p:"2m² − 49",m:12,f:"A",
+ s:["(0 ; p)","(14m+49 ; 2m²+14m+49)","(6m²−70m+196 ; 10m²−98m+245)"],
+ c:["m = 12 , p = 239 :","217² + 456² = 505²","220² + 459² = 509²"]},
+{p:"m² − 2",m:5,ref:"OEIS A028871",f:"B",
+ s:["(0 ; p)","(2m+2 ; m²+2m+2)","(3m²−10m+8 ; 5m²−14m+10)"],
+ x:[["قيم x",["a(n) = 6·a(n−3) − a(n−6) + 2m²−4 , n ≥ 7","a(1)=0, a(2)=2m+2, a(3)=3m²−10m+8,","a(4)=3m²−6, a(5)=3m²+10m+8, a(6)=20m²−58m+42"]],
+    ["قيم y",["b(n) = 6·b(n−3) − b(n−6) , n ≥ 7","b(1)=m²−2, b(2)=m²+2m+2, b(3)=5m²−14m+10,","b(4)=5m²−10, b(5)=5m²+14m+10, b(6)=29m²−82m+58"]]],
+ c:["m = 5 , p = 23 :","(12,37) (33,65) (69,115) (133,205) (252,373)","252² + 275² = 373²"]},
+{p:"m² − 8",m:7,ref:"OEIS A028886",f:"B",
+ s:["(0 ; p)","(4m+8 ; m²+4m+8)","(3m²−20m+32 ; 5m²−28m+40)"],
+ c:["m = 7 , p = 41 :","36² + 77² = 85²","39² + 80² = 89²"]},
+{p:"m² − 18",m:11,f:"B",
+ s:["(0 ; p)","(6m+18 ; m²+6m+18)","(3m²−30m+72 ; 5m²−42m+90)"],
+ c:["m = 11 , p = 103 :","84² + 187² = 205²","105² + 208² = 233²"]},
+{p:"m² − 50",m:19,f:"B",
+ s:["(0 ; p)","(10m+50 ; m²+10m+50)","(3m²−50m+200 ; 5m²−70m+250)"],
+ c:["m = 19 , p = 311 :","240² + 551² = 601²","333² + 644² = 725²"]}
+];
+var T=[
+{p:"2m² − 1",m:4,ref:"OEIS A066436",f:"A",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(4m³+2m²−2m−1 ; 4m⁴+4m³−2m−1)","(8m³+8m²+4m ; 4m⁴+8m³+12m²+4m+1)","(12m⁴−40m³+44m²−20m+3 ; 20m⁴−56m³+60m²−28m+5)","(12m⁴−20m³+2m²+10m−4 ; 20m⁴−28m³+14m−5)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"},
+{p:"2m² − 9",m:10,f:"A",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(12m³+18m²−54m−81 ; 4m⁴+12m³−54m−81)","(24m³+72m²+108m ; 4m⁴+24m³+108m²+108m+81)","(12m⁴−120m³+396m²−540m+243 ; 20m⁴−168m³+540m²−756m+405)","(12m⁴−60m³+18m²+270m−324 ; 20m⁴−84m³+378m−405)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"},
+{p:"2m² − 25",m:21,f:"A",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(20m³+50m²−250m−625 ; 4m⁴+20m³−250m−625)","(40m³+200m²+500m ; 4m⁴+40m³+300m²+500m+625)","(12m⁴−200m³+1100m²−2500m+1875 ; 20m⁴−280m³+1500m²−3500m+3125)","(12m⁴−100m³+50m²+1250m−2500 ; 20m⁴−140m³+1750m−3125)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"},
+{p:"2m² − 49",m:23,f:"A",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(28m³+98m²−686m−2401 ; 4m⁴+28m³−686m−2401)","(56m³+392m²+1372m ; 4m⁴+56m³+588m²+1372m+2401)","(12m⁴−280m³+2156m²−6860m+7203 ; 20m⁴−392m³+2940m²−9604m+12005)","(12m⁴−140m³+98m²+3430m−9604 ; 20m⁴−196m³+4802m−12005)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"},
+{p:"m² − 2",m:7,ref:"OEIS A028871",f:"B",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(2m³+2m²−4m−4 ; m⁴+2m³−4m−4)","(4m³+8m²+8m ; m⁴+4m³+12m²+8m+4)","(3m⁴−20m³+44m²−40m+12 ; 5m⁴−28m³+60m²−56m+20)","(3m⁴−10m³+2m²+20m−16 ; 5m⁴−14m³+28m−20)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"},
+{p:"m² − 8",m:17,ref:"OEIS A028886",f:"B",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(4m³+8m²−32m−64 ; m⁴+4m³−32m−64)","(8m³+32m²+64m ; m⁴+8m³+48m²+64m+64)","(3m⁴−40m³+176m²−320m+192 ; 5m⁴−56m³+240m²−448m+320)","(3m⁴−20m³+8m²+160m−256 ; 5m⁴−28m³+224m−320)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"},
+{p:"m² − 18",m:25,f:"B",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(6m³+18m²−108m−324 ; m⁴+6m³−108m−324)","(12m³+72m²+216m ; m⁴+12m³+108m²+216m+324)","(3m⁴−60m³+396m²−1080m+972 ; 5m⁴−84m³+540m²−1512m+1620)","(3m⁴−30m³+18m²+540m−1296 ; 5m⁴−42m³+756m−1620)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"},
+{p:"m² − 50",m:33,f:"B",h:"الحلول الخمسة الأولى",
+ s:["(0 ; p²)","(10m³+50m²−500m−2500 ; m⁴+10m³−500m−2500)","(20m³+200m²+1000m ; m⁴+20m³+300m²+1000m+2500)","(3m⁴−100m³+1100m²−5000m+7500 ; 5m⁴−140m³+1500m²−7000m+12500)","(3m⁴−50m³+50m²+2500m−10000 ; 5m⁴−70m³+3500m−12500)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−5) + 2·Y(n−5) + p² ; 4·X(n−5) + 3·Y(n−5) + 2p²)"}
+];
+var U=[
+{p:"2m² − 1",m:6,ref:"OEIS A066436",f:"A",h:"الحلول السبعة الأولى",
+ s:["(0 ; p³)","(8m⁵+4m⁴−8m³−4m²+2m+1 ; 8m⁶+8m⁵−4m⁴−8m³−2m²+2m+1)","(16m⁵+16m⁴−8m²−4m ; 8m⁶+16m⁵+20m⁴−10m²−4m−1)","(24m⁵+36m⁴+40m³+12m²+6m+1 ; 8m⁶+24m⁵+60m⁴+40m³+30m²+6m+1)","(24m⁶−120m⁵+216m⁴−200m³+102m²−30m+4 ; 40m⁶−168m⁵+300m⁴−280m³+150m²−42m+5)","(24m⁶−80m⁵+76m⁴−38m²+20m−3 ; 40m⁶−112m⁵+100m⁴−50m²+28m−5)","(24m⁶−40m⁵−8m⁴+40m³−10m²−10m+4 ; 40m⁶−56m⁵−20m⁴+56m³−10m²−14m+5)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−7) + 2·Y(n−7) + p³ ; 4·X(n−7) + 3·Y(n−7) + 2p³)"},
+{p:"m² − 2",m:13,ref:"OEIS A028871",f:"B",h:"الحلول السبعة الأولى",
+ s:["(0 ; p³)","(2m⁵+2m⁴−8m³−8m²+8m+8 ; m⁶+2m⁵−2m⁴−8m³−4m²+8m+8)","(4m⁵+8m⁴−16m²−16m ; m⁶+4m⁵+10m⁴−20m²−16m−8)","(6m⁵+18m⁴+40m³+24m²+24m+8 ; m⁶+6m⁵+30m⁴+40m³+60m²+24m+8)","(3m⁶−30m⁵+108m⁴−200m³+204m²−120m+32 ; 5m⁶−42m⁵+150m⁴−280m³+300m²−168m+40)","(3m⁶−20m⁵+38m⁴−76m²+80m−24 ; 5m⁶−28m⁵+50m⁴−100m²+112m−40)","(3m⁶−10m⁵−4m⁴+40m³−20m²−40m+32 ; 5m⁶−14m⁵−10m⁴+56m³−20m²−56m+40)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−7) + 2·Y(n−7) + p³ ; 4·X(n−7) + 3·Y(n−7) + 2p³)"}
+];
+var V=[
+{p:"2m² − 1",m:10,ref:"OEIS A066436",f:"A",h:"الحلول التسعة الأولى",
+ s:["(0 ; 7p)","(14m+7 ; 14m²+14m+7)","(10m²−26m+12 ; 26m²−34m+13)","(10m²−5 ; 26m²−13)","(10m²+26m+12 ; 26m²+34m+13)","(16m²−34m+15 ; 34m²−46m+17)","(16m²−8 ; 34m²−17)","(16m²+34m+15 ; 34m²+46m+17)","(42m²−70m+28 ; 70m²−98m+35)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−9) + 2·Y(n−9) + 7p ; 4·X(n−9) + 3·Y(n−9) + 14p)"},
+{p:"m² − 2",m:13,ref:"OEIS A028871",f:"B",h:"الحلول التسعة الأولى",
+ s:["(0 ; 7p)","(14m+14 ; 7m²+14m+14)","(5m²−26m+24 ; 13m²−34m+26)","(5m²−10 ; 13m²−26)","(8m²−34m+30 ; 17m²−46m+34)","(5m²+26m+24 ; 13m²+34m+26)","(8m²−16 ; 17m²−34)","(8m²+34m+30 ; 17m²+46m+34)","(21m²−70m+56 ; 35m²−98m+70)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−9) + 2·Y(n−9) + 7p ; 4·X(n−9) + 3·Y(n−9) + 14p)"}
+];
+var W=[
+{p:"2m² − 1",m:6,ref:"OEIS A066436",f:"A",h:"الحلول التسعة الأولى",
+ s:["(0 ; 17p)","(34m+17 ; 34m²+34m+17)","(14m²−50m+24 ; 50m²−62m+25)","(14m²−7 ; 50m²−25)","(14m²+50m+24 ; 50m²+62m+25)","(56m²−106m+45 ; 106m²−146m+53)","(56m²−28 ; 106m²−53)","(56m²+106m+45 ; 106m²+146m+53)","(102m²−170m+68 ; 170m²−238m+85)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−9) + 2·Y(n−9) + 17p ; 4·X(n−9) + 3·Y(n−9) + 34p)"},
+{p:"m² − 2",m:13,ref:"OEIS A028871",f:"B",h:"الحلول التسعة الأولى",
+ s:["(0 ; 17p)","(34m+34 ; 17m²+34m+34)","(7m²−50m+48 ; 25m²−62m+50)","(7m²−14 ; 25m²−50)","(7m²+50m+48 ; 25m²+62m+50)","(28m²−106m+90 ; 53m²−146m+106)","(28m²−56 ; 53m²−106)","(28m²+106m+90 ; 53m²+146m+106)","(51m²−170m+136 ; 85m²−238m+170)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−9) + 2·Y(n−9) + 17p ; 4·X(n−9) + 3·Y(n−9) + 34p)"}
+];
+var Z=[
+{p:"2m² − 1",m:6,ref:"OEIS A066436",f:"A",h:"الحلول التسعة الأولى",
+ s:["(0 ; 23p)","(46m+23 ; 46m²+46m+23)","(24m²−74m+35 ; 74m²−94m+37)","(24m²−12 ; 74m²−37)","(24m²+74m+35 ; 74m²+94m+37)","(66m²−130m+56 ; 130m²−178m+65)","(66m²−33 ; 130m²−65)","(66m²+130m+56 ; 130m²+178m+65)","(138m²−230m+92 ; 230m²−322m+115)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−9) + 2·Y(n−9) + 23p ; 4·X(n−9) + 3·Y(n−9) + 46p)"},
+{p:"m² − 2",m:13,ref:"OEIS A028871",f:"B",h:"الحلول التسعة الأولى",
+ s:["(0 ; 23p)","(46m+46 ; 23m²+46m+46)","(12m²−74m+70 ; 37m²−94m+74)","(12m²−24 ; 37m²−74)","(12m²+74m+70 ; 37m²+94m+74)","(33m²−130m+112 ; 65m²−178m+130)","(33m²−66 ; 65m²−130)","(33m²+130m+112 ; 65m²+178m+130)","(69m²−230m+184 ; 115m²−322m+230)"],
+ r:"(X(n) ; Y(n)) = (3·X(n−9) + 2·Y(n−9) + 23p ; 4·X(n−9) + 3·Y(n−9) + 46p)"}
+];
+function L(a){return a.map(function(t){return '<div class="f">'+t+'</div>'}).join('')}
+var out='',nav={s:'',t:'',u:'',v:'',w:'',x:''};
+function build(d,i,pre,eq,tot){
+  var n=i+1;
+  nav[pre]+='<a class="'+d.f+'" href="#'+pre+n+'">'+n+'</a>';
+  var h='<section class="sec '+d.f+'" id="'+pre+n+'"><div class="sh"><div class="num">'+n+'</div><div><h2>'+eq+' مع <span class="tag">p = '+d.p+'</span></h2><div class="meta">p أولي ، <span class="tag">m ≥ '+d.m+'</span>'+(d.ref?' ، '+d.ref:'')+'</div></div></div><div class="body">';
+  h+='<h3>'+(d.h||'الحلول الثلاثة الأولى')+'</h3><div class="box">'+L(d.s)+'</div>';
+  h+='<h3>الحلول اللاحقة</h3><div class="box">'+L([d.r||R])+'</div>';
+  (d.x||[]).forEach(function(e){h+='<h3>'+e[0]+'</h3><div class="box">'+L(e[1])+'</div>'});
+  h+='</div><div class="pn">'+(n>1?'<a href="#'+pre+(n-1)+'">القسم '+(n-1)+' ‹</a>':'<span></span>')+(n<tot?'<a href="#'+pre+(n+1)+'">› القسم '+(n+1)+'</a>':'<span></span>')+'</div></section>';
+  out+=h;
+}
+S.forEach(function(d,i){build(d,i,'s','x² + (x+p)² = y²',S.length)});
+T.forEach(function(d,i){build(d,i,'t','x² + (x+p²)² = y²',T.length)});
+U.forEach(function(d,i){build(d,i,'u','x² + (x+p³)² = y²',U.length)});
+V.forEach(function(d,i){build(d,i,'v','x² + (x+7p)² = y²',V.length)});
+W.forEach(function(d,i){build(d,i,'w','x² + (x+17p)² = y²',W.length)});
+Z.forEach(function(d,i){build(d,i,'x','x² + (x+23p)² = y²',Z.length)});
+document.getElementById('out').innerHTML=out;
+function show(){
+  var id=(location.hash||'#s1').slice(1);
+  if(!/^[stuvwx][1-8]$/.test(id)||!document.getElementById(id))id='s1';
+  var pre=id[0];document.body.className='eq-'+pre;document.getElementById('nav').innerHTML=nav[pre];
+  document.getElementById('sw1').classList.toggle('cur',pre==='s');document.getElementById('sw2').classList.toggle('cur',pre==='t');document.getElementById('sw3').classList.toggle('cur',pre==='u');document.getElementById('sw4').classList.toggle('cur',pre==='v');document.getElementById('sw5').classList.toggle('cur',pre==='w');document.getElementById('sw6').classList.toggle('cur',pre==='x');
+  document.getElementById('fam').style.display=pre==='s'?'':'none';
+  document.querySelectorAll('.sec').forEach(function(e){e.classList.toggle('on',e.id===id)});
+  document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+id)});
+  document.getElementById(id).scrollIntoView();
+}
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
